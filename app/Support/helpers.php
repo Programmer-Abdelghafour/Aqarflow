@@ -1,7 +1,21 @@
 <?php
 
 use App\Enums\ListingType;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+
+if (! function_exists('query_string')) {
+    /**
+     * Read a query parameter as a string, ignoring array input
+     * (e.g. ?q[]=x) which would otherwise crash string handling.
+     */
+    function query_string(Request $request, string $key): string
+    {
+        $value = $request->query($key);
+
+        return is_scalar($value) ? (string) $value : '';
+    }
+}
 
 if (! function_exists('money')) {
     /**

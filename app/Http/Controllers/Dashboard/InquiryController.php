@@ -32,7 +32,7 @@ class InquiryController extends Controller
         $inquiries = Inquiry::query()
             ->whereIn('property_id', $propertyIds)
             ->with('property')
-            ->when($request->string('status')->toString(), fn (Builder $query, string $status) => $query->where('status', $status))
+            ->when(query_string($request, 'status'), fn (Builder $query, string $status) => $query->where('status', $status))
             ->latest()
             ->paginate(10)
             ->withQueryString();

@@ -15,7 +15,7 @@ class AgencyController extends Controller
         $agencies = Agency::query()
             ->with('city')
             ->withCount('properties')
-            ->when($request->string('q')->toString(), fn ($query, string $term) => $query->where('name', 'like', "%{$term}%"))
+            ->when(query_string($request, 'q'), fn ($query, string $term) => $query->where('name', 'like', "%{$term}%"))
             ->orderByDesc('is_verified')
             ->orderBy('name')
             ->paginate(12)

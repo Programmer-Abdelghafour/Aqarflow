@@ -49,7 +49,8 @@ class Subscription extends Model
 
     public function isActive(): bool
     {
-        return $this->status === SubscriptionStatus::Active
+        // A canceled subscription keeps access until its end date.
+        return in_array($this->status, [SubscriptionStatus::Active, SubscriptionStatus::Canceled], true)
             && ($this->ends_at === null || $this->ends_at->isFuture());
     }
 }

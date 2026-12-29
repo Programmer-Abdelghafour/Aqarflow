@@ -43,7 +43,7 @@ class SubscriptionController extends Controller
             return back()->with('error', __('The Free plan is applied automatically when you do not have a paid subscription.'));
         }
 
-        $user->subscriptions()->where('status', SubscriptionStatus::Active->value)->update([
+        $user->subscriptions()->whereIn('status', [SubscriptionStatus::Active->value, SubscriptionStatus::Canceled->value])->update([
             'status' => SubscriptionStatus::Expired->value,
             'canceled_at' => now(),
         ]);
@@ -79,7 +79,7 @@ class SubscriptionController extends Controller
     {
         $subscription = $request->user()->activeSubscription();
 
-        if (! $subscription) {
+        if (! $subscription || $subscription->status === SubscriptionStatus::Canceled) {
             return back()->with('error', __('You do not have an active paid subscription.'));
         }
 

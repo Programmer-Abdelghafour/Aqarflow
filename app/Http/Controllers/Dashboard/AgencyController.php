@@ -43,6 +43,8 @@ class AgencyController extends Controller
 
         if ($request->hasFile('logo')) {
             $data['logo'] = 'storage/'.$request->file('logo')->store('uploads/agencies', 'public');
+        } else {
+            unset($data['logo']);
         }
 
         $agency->update($data);

@@ -14,21 +14,21 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                <a href="{{ route('dashboard.properties.index', request()->except('status', 'page')) }}" class="chip shrink-0 {{ ! request('status') ? 'chip-active' : '' }}">{{ __('All') }}</a>
+                <a href="{{ route('dashboard.properties.index', request()->except('status', 'page')) }}" class="chip shrink-0 {{ ! query_string(request(), 'status') ? 'chip-active' : '' }}">{{ __('All') }}</a>
                 @foreach ($statuses as $status)
-                    <a href="{{ route('dashboard.properties.index', array_merge(request()->except('page'), ['status' => $status->value])) }}" class="chip shrink-0 {{ request('status') === $status->value ? 'chip-active' : '' }}">
+                    <a href="{{ route('dashboard.properties.index', array_merge(request()->except('page'), ['status' => $status->value])) }}" class="chip shrink-0 {{ query_string(request(), 'status') === $status->value ? 'chip-active' : '' }}">
                         {{ $status->label() }}
                     </a>
                 @endforeach
             </div>
 
             <form method="GET" action="{{ route('dashboard.properties.index') }}" class="flex items-center gap-2">
-                @if (request('status'))
-                    <input type="hidden" name="status" value="{{ request('status') }}">
+                @if (query_string(request(), 'status'))
+                    <input type="hidden" name="status" value="{{ query_string(request(), 'status') }}">
                 @endif
                 <label class="relative flex items-center">
                     <x-icon name="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-ink-400" />
-                    <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Search listings') }}" class="input w-56 border-cream-200 py-2 ps-10 text-xs">
+                    <input type="search" name="q" value="{{ query_string(request(), 'q') }}" placeholder="{{ __('Search listings') }}" class="input w-56 border-cream-200 py-2 ps-10 text-xs">
                 </label>
                 <button type="submit" class="btn-light btn-sm">{{ __('Search') }}</button>
             </form>

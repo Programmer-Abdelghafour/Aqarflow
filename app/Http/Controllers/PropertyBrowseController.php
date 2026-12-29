@@ -19,8 +19,11 @@ class PropertyBrowseController extends Controller
 {
     public function index(Request $request): View
     {
-        $filters = $request->only(['q', 'city', 'type', 'listing', 'min_price', 'max_price', 'rooms', 'min_area']);
-        $sort = $request->string('sort')->toString();
+        $filters = collect($request->only(['q', 'city', 'type', 'listing', 'min_price', 'max_price', 'rooms', 'min_area']))
+            ->filter(fn ($value) => is_scalar($value))
+            ->map(fn ($value) => (string) $value)
+            ->all();
+        $sort = query_string($request, 'sort');
 
         $properties = Property::query()
             ->visible()
@@ -103,6 +106,12 @@ class PropertyBrowseController extends Controller
 
     public function inquire(Request $request, Property $property): RedirectResponse
     {
+        $user = $request->user();
+
+        if ($property->status === PropertyStatus::Draft && ! $user?->isAdmin() && ! ($user && $property->isMine($user))) {
+            abort(404);
+        }
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:150'],

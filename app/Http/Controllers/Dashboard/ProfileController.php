@@ -33,6 +33,8 @@ class ProfileController extends Controller
 
         if ($request->hasFile('avatar')) {
             $data['avatar'] = 'storage/'.$request->file('avatar')->store('uploads/avatars', 'public');
+        } else {
+            unset($data['avatar']);
         }
 
         $emailChanged = $user->email !== $data['email'];

@@ -13,21 +13,21 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('admin.users.index', request()->except('role', 'page')) }}" class="chip {{ ! request('role') ? 'chip-active' : '' }}">{{ __('All (:count)', ['count' => $roleCounts->sum()]) }}</a>
+                <a href="{{ route('admin.users.index', request()->except('role', 'page')) }}" class="chip {{ ! query_string(request(), 'role') ? 'chip-active' : '' }}">{{ __('All (:count)', ['count' => $roleCounts->sum()]) }}</a>
                 @foreach ($roles as $role)
-                    <a href="{{ route('admin.users.index', array_merge(request()->except('page'), ['role' => $role->value])) }}" class="chip {{ request('role') === $role->value ? 'chip-active' : '' }}">
+                    <a href="{{ route('admin.users.index', array_merge(request()->except('page'), ['role' => $role->value])) }}" class="chip {{ query_string(request(), 'role') === $role->value ? 'chip-active' : '' }}">
                         {{ $role->label() }} ({{ $roleCounts[$role->value] ?? 0 }})
                     </a>
                 @endforeach
             </div>
 
             <form method="GET" action="{{ route('admin.users.index') }}" class="flex items-center gap-2">
-                @if (request('role'))
-                    <input type="hidden" name="role" value="{{ request('role') }}">
+                @if (query_string(request(), 'role'))
+                    <input type="hidden" name="role" value="{{ query_string(request(), 'role') }}">
                 @endif
                 <label class="relative flex items-center">
                     <x-icon name="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-ink-400" />
-                    <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Search name or email') }}" class="input w-60 border-cream-200 py-2 ps-10 text-xs">
+                    <input type="search" name="q" value="{{ query_string(request(), 'q') }}" placeholder="{{ __('Search name or email') }}" class="input w-60 border-cream-200 py-2 ps-10 text-xs">
                 </label>
                 <button type="submit" class="btn-light btn-sm">{{ __('Search') }}</button>
             </form>

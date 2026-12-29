@@ -13,11 +13,11 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('dashboard.inquiries.index') }}" class="chip {{ ! request('status') ? 'chip-active' : '' }}">{{ __('All') }}</a>
+            <a href="{{ route('dashboard.inquiries.index') }}" class="chip {{ ! query_string(request(), 'status') ? 'chip-active' : '' }}">{{ __('All') }}</a>
             @foreach ($statuses as $status)
-                <a href="{{ route('dashboard.inquiries.index', ['status' => $status->value]) }}" class="chip {{ request('status') === $status->value ? 'chip-active' : '' }}">
+                <a href="{{ route('dashboard.inquiries.index', ['status' => $status->value]) }}" class="chip {{ query_string(request(), 'status') === $status->value ? 'chip-active' : '' }}">
                     {{ $status->label() }}
-                    <span class="rounded-full {{ request('status') === $status->value ? 'bg-white/20' : 'bg-cream-200' }} px-1.5 py-0.5 text-[10px] font-bold">{{ $counts[$status->value] ?? 0 }}</span>
+                    <span class="rounded-full {{ query_string(request(), 'status') === $status->value ? 'bg-white/20' : 'bg-cream-200' }} px-1.5 py-0.5 text-[10px] font-bold">{{ $counts[$status->value] ?? 0 }}</span>
                 </a>
             @endforeach
         </div>

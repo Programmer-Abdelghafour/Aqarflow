@@ -144,6 +144,8 @@ class Property extends Model
      */
     public function scopeFilter(Builder $query, array $filters): Builder
     {
+        $filters = array_filter($filters, fn ($value) => is_scalar($value));
+
         return $query
             ->when($filters['q'] ?? null, function (Builder $query, string $term) {
                 $query->where(function (Builder $query) use ($term) {

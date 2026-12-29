@@ -13,9 +13,9 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('admin.subscriptions.index') }}" class="chip {{ ! request('status') ? 'chip-active' : '' }}">{{ __('All') }}</a>
+            <a href="{{ route('admin.subscriptions.index') }}" class="chip {{ ! query_string(request(), 'status') ? 'chip-active' : '' }}">{{ __('All') }}</a>
             @foreach (['active' => 'Active', 'expired' => 'Expired', 'canceled' => 'Canceled'] as $value => $label)
-                <a href="{{ route('admin.subscriptions.index', ['status' => $value]) }}" class="chip {{ request('status') === $value ? 'chip-active' : '' }}">{{ __($label) }}</a>
+                <a href="{{ route('admin.subscriptions.index', ['status' => $value]) }}" class="chip {{ query_string(request(), 'status') === $value ? 'chip-active' : '' }}">{{ __($label) }}</a>
             @endforeach
         </div>
 

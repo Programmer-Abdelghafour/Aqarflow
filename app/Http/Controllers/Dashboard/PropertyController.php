@@ -22,8 +22,8 @@ class PropertyController extends Controller
     {
         $properties = $this->scopedQuery($request)
             ->with(['city', 'neighborhood', 'images'])
-            ->when($request->string('status')->toString(), fn (Builder $query, string $status) => $query->where('status', $status))
-            ->when($request->string('q')->toString(), fn (Builder $query, string $term) => $query->where('title', 'like', "%{$term}%"))
+            ->when(query_string($request, 'status'), fn (Builder $query, string $status) => $query->where('status', $status))
+            ->when(query_string($request, 'q'), fn (Builder $query, string $term) => $query->where('title', 'like', "%{$term}%"))
             ->latest()
             ->paginate(10)
             ->withQueryString();
@@ -183,7 +183,7 @@ class PropertyController extends Controller
             'property_type' => ['required', Rule::in(array_column(PropertyType::cases(), 'value'))],
             'status' => ['required', Rule::in(array_column(PropertyStatus::cases(), 'value'))],
             'city_id' => ['required', 'integer', 'exists:cities,id'],
-            'neighborhood_id' => ['nullable', 'integer', 'exists:neighborhoods,id'],
+            'neighborhood_id' => ['nullable', 'integer', Rule::exists('neighborhoods', 'id')->where('city_id', $request->integer('city_id'))],
             'price' => ['required', 'numeric', 'min:0'],
             'surface_area' => ['required', 'integer', 'min:1', 'max:100000'],
             'rooms' => ['nullable', 'integer', 'min:0', 'max:50'],
@@ -203,6 +203,7 @@ class PropertyController extends Controller
 
         $data['amenities'] = $data['amenities'] ?? [];
         $data['is_featured'] = $request->boolean('is_featured');
+        unset($data['images']);
 
         return $data;
     }

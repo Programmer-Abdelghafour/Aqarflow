@@ -17,12 +17,12 @@ class PropertyController extends Controller
     {
         $properties = Property::query()
             ->with(['city', 'user'])
-            ->when($request->string('q')->toString(), fn ($query, string $term) => $query
+            ->when(query_string($request, 'q'), fn ($query, string $term) => $query
                 ->where(fn ($query) => $query
                     ->where('title', 'like', "%{$term}%")
                     ->orWhere('reference', 'like', "%{$term}%")))
-            ->when($request->string('status')->toString(), fn ($query, string $status) => $query->where('status', $status))
-            ->when($request->string('city')->toString(), fn ($query, string $city) => $query->where('city_id', $city))
+            ->when(query_string($request, 'status'), fn ($query, string $status) => $query->where('status', $status))
+            ->when(query_string($request, 'city'), fn ($query, string $city) => $query->where('city_id', $city))
             ->latest()
             ->paginate(12)
             ->withQueryString();

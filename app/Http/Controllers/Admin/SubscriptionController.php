@@ -14,7 +14,7 @@ class SubscriptionController extends Controller
     {
         $subscriptions = Subscription::query()
             ->with(['user', 'plan'])
-            ->when($request->string('status')->toString(), fn ($query, string $status) => $query->where('status', $status))
+            ->when(query_string($request, 'status'), fn ($query, string $status) => $query->where('status', $status))
             ->latest()
             ->paginate(12)
             ->withQueryString();

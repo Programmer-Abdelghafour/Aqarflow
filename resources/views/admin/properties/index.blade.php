@@ -14,18 +14,18 @@
         <form method="GET" action="{{ route('admin.properties.index') }}" class="flex flex-wrap items-center gap-2">
             <label class="relative flex items-center">
                 <x-icon name="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-ink-400" />
-                <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Title or reference') }}" class="input w-56 border-cream-200 py-2 ps-10 text-xs">
+                <input type="search" name="q" value="{{ query_string(request(), 'q') }}" placeholder="{{ __('Title or reference') }}" class="input w-56 border-cream-200 py-2 ps-10 text-xs">
             </label>
             <select name="status" class="select w-auto border-cream-200 py-2 text-xs">
                 <option value="">{{ __('Any status') }}</option>
                 @foreach ($statuses as $status)
-                    <option value="{{ $status->value }}" @selected(request('status') === $status->value)>{{ $status->label() }}</option>
+                    <option value="{{ $status->value }}" @selected(query_string(request(), 'status') === $status->value)>{{ $status->label() }}</option>
                 @endforeach
             </select>
             <select name="city" class="select w-auto border-cream-200 py-2 text-xs">
                 <option value="">{{ __('Any city') }}</option>
                 @foreach ($cities as $city)
-                    <option value="{{ $city->id }}" @selected((string) request('city') === (string) $city->id)>{{ $city->name }}</option>
+                    <option value="{{ $city->id }}" @selected((string) query_string(request(), 'city') === (string) $city->id)>{{ $city->name }}</option>
                 @endforeach
             </select>
             <button type="submit" class="btn-primary btn-sm">{{ __('Filter') }}</button>

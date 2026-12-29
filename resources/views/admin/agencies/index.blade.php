@@ -9,7 +9,7 @@
             <form method="GET" action="{{ route('admin.agencies.index') }}" class="flex items-center gap-2">
                 <label class="relative flex items-center">
                     <x-icon name="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-ink-400" />
-                    <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Search agencies') }}" class="input w-56 border-cream-200 py-2 ps-10 text-xs">
+                    <input type="search" name="q" value="{{ query_string(request(), 'q') }}" placeholder="{{ __('Search agencies') }}" class="input w-56 border-cream-200 py-2 ps-10 text-xs">
                 </label>
                 <button type="submit" class="btn-light btn-sm">{{ __('Search') }}</button>
             </form>

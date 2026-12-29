@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Enums\PropertyStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Conversation;
 use App\Models\Property;
@@ -81,6 +82,7 @@ class ConversationController extends Controller
     {
         $user = $request->user();
 
+        abort_if($property->status === PropertyStatus::Draft && ! $user->isAdmin() && ! $property->isMine($user), 404);
         abort_if($property->user_id === $user->id, 403, 'You cannot message yourself about your own property.');
 
         $data = $request->validate([

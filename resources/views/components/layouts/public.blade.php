@@ -34,8 +34,8 @@
             <x-brand />
 
             <nav class="hidden items-center gap-8 md:flex">
-                <a href="{{ route('properties.index', ['listing' => 'sale']) }}" class="nav-link {{ request('listing') === 'sale' || (request()->routeIs('properties.index') && ! request('listing')) ? 'nav-link-active' : '' }}">{{ __('Buy') }}</a>
-                <a href="{{ route('properties.index', ['listing' => 'rent']) }}" class="nav-link {{ request('listing') === 'rent' ? 'nav-link-active' : '' }}">{{ __('Rent') }}</a>
+                <a href="{{ route('properties.index', ['listing' => 'sale']) }}" class="nav-link {{ query_string(request(), 'listing') === 'sale' || (request()->routeIs('properties.index') && ! query_string(request(), 'listing')) ? 'nav-link-active' : '' }}">{{ __('Buy') }}</a>
+                <a href="{{ route('properties.index', ['listing' => 'rent']) }}" class="nav-link {{ query_string(request(), 'listing') === 'rent' ? 'nav-link-active' : '' }}">{{ __('Rent') }}</a>
                 <a href="{{ route('agencies.index') }}" class="nav-link {{ request()->routeIs('agencies.*') ? 'nav-link-active' : '' }}">{{ __('Agencies') }}</a>
                 <a href="{{ route('pricing') }}" class="nav-link {{ request()->routeIs('pricing') ? 'nav-link-active' : '' }}">{{ __('Pricing') }}</a>
             </nav>

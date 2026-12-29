@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Enums\PropertyStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
@@ -24,6 +25,8 @@ class FavoriteController extends Controller
     public function toggle(Request $request, Property $property): RedirectResponse
     {
         $user = $request->user();
+
+        abort_if($property->status === PropertyStatus::Draft && ! $user->isAdmin() && ! $property->isMine($user), 404);
 
         $removed = $user->favorites()->detach($property->id);
 

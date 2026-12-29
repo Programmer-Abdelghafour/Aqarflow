@@ -19,7 +19,7 @@ class RegisteredUserController extends Controller
 {
     public function create(Request $request): View
     {
-        $role = $request->string('role')->toString();
+        $role = query_string($request, 'role');
 
         if (! in_array($role, [UserRole::User->value, UserRole::Owner->value, UserRole::Agency->value], true)) {
             $role = UserRole::User->value;

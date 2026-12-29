@@ -16,12 +16,12 @@ class UserController extends Controller
     {
         $users = User::query()
             ->withCount('properties')
-            ->when($request->string('q')->toString(), function ($query, string $term) {
+            ->when(query_string($request, 'q'), function ($query, string $term) {
                 $query->where(fn ($query) => $query
                     ->where('name', 'like', "%{$term}%")
                     ->orWhere('email', 'like', "%{$term}%"));
             })
-            ->when($request->string('role')->toString(), fn ($query, string $role) => $query->where('role', $role))
+            ->when(query_string($request, 'role'), fn ($query, string $role) => $query->where('role', $role))
             ->latest()
             ->paginate(12)
             ->withQueryString();
