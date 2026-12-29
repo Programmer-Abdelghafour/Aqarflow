@@ -70,6 +70,7 @@ class PropertyController extends Controller
         $property = Property::create($data);
 
         $this->storeImages($property, $request->file('images', []));
+        $this->storeVideo($property, $request);
 
         return redirect()
             ->route('dashboard.properties.index')
@@ -101,6 +102,7 @@ class PropertyController extends Controller
         $property->update($data);
 
         $this->storeImages($property, $request->file('images', []));
+        $this->storeVideo($property, $request);
 
         return redirect()
             ->route('dashboard.properties.edit', $property)
@@ -114,6 +116,8 @@ class PropertyController extends Controller
         foreach ($property->images as $image) {
             $this->deleteImageFile($image);
         }
+
+        $this->deleteVideoFile($property);
 
         $property->delete();
 
@@ -197,13 +201,20 @@ class PropertyController extends Controller
             'amenities' => ['nullable', 'array'],
             'amenities.*' => ['string', 'max:60'],
             'is_featured' => ['nullable', 'boolean'],
-            'images' => ['nullable', 'array', 'max:8'],
-            'images.*' => ['image', 'max:5120'],
+            'images' => ['nullable', 'array', 'max:20'],
+            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
+            'video_url' => ['nullable', 'string', 'max:500', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && Property::embedUrlFor((string) $value) === null) {
+                    $fail(__('Only YouTube or Vimeo video links are accepted.'));
+                }
+            }],
+            'remove_video' => ['nullable', 'boolean'],
         ]);
 
         $data['amenities'] = $data['amenities'] ?? [];
         $data['is_featured'] = $request->boolean('is_featured');
-        unset($data['images']);
+        unset($data['images'], $data['video'], $data['video_url'], $data['remove_video']);
 
         return $data;
     }
@@ -221,6 +232,42 @@ class PropertyController extends Controller
                 'is_primary' => $property->images()->count() === 0 && $index === 0,
                 'sort_order' => (int) $property->images()->max('sort_order') + 1,
             ]);
+        }
+    }
+
+    private function storeVideo(Property $property, Request $request): void
+    {
+        if ($request->boolean('remove_video')) {
+            $this->deleteVideoFile($property);
+            $property->update(['video_path' => null, 'video_url' => null]);
+
+            return;
+        }
+
+        if ($request->hasFile('video')) {
+            $this->deleteVideoFile($property);
+            $path = $request->file('video')->store('uploads/properties/videos', 'public');
+            $property->update(['video_path' => 'storage/'.$path, 'video_url' => null]);
+
+            return;
+        }
+
+        if ($request->filled('video_url')) {
+            $this->deleteVideoFile($property);
+            $property->update(['video_path' => null, 'video_url' => trim((string) $request->input('video_url'))]);
+        }
+    }
+
+    private function deleteVideoFile(Property $property): void
+    {
+        if (blank($property->video_path) || str_starts_with($property->video_path, 'http')) {
+            return;
+        }
+
+        $relative = str_replace('storage/', '', $property->video_path);
+
+        if (Storage::disk('public')->exists($relative)) {
+            Storage::disk('public')->delete($relative);
         }
     }
 

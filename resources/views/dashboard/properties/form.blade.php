@@ -52,7 +52,7 @@
                     <span class="grid h-9 w-9 place-items-center rounded-xl bg-gold-200/70 text-gold-700"><x-icon name="image" class="h-4.5 w-4.5" /></span>
                     <div>
                         <h3 class="text-sm font-semibold text-ink-900">{{ __('Photos') }}</h3>
-                        <p class="text-xs text-ink-400">{{ __('First photo becomes the cover. JPG, PNG or WebP · up to 5 MB each · max 8 per upload.') }}</p>
+                        <p class="text-xs text-ink-400">{{ __('First photo becomes the cover. JPG, PNG or WebP · up to 5 MB each · max 20 per upload. All photos appear in the gallery.') }}</p>
                     </div>
                 </div>
 
@@ -91,6 +91,49 @@
 
                 <div id="image-preview" class="mt-3 flex flex-wrap gap-2"></div>
                 @error('images.*') <p class="mt-2 text-xs text-danger-500">{{ $message }}</p> @enderror
+                @error('images') <p class="mt-2 text-xs text-danger-500">{{ $message }}</p> @enderror
+            </section>
+
+            {{-- Video --}}
+            <section class="card-pad space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="grid h-9 w-9 place-items-center rounded-xl bg-gold-200/70 text-gold-700">
+                        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-semibold text-ink-900">{{ __('Video (optional)') }}</h3>
+                        <p class="text-xs text-ink-400">{{ __('Upload an MP4 or WebM video (max 50 MB) or paste a YouTube / Vimeo link. It appears in the gallery.') }}</p>
+                    </div>
+                </div>
+
+                @if ($editing && $property->hasVideo())
+                    <div class="overflow-hidden rounded-2xl border border-cream-200 bg-ink-950">
+                        @if ($property->videoFileUrl())
+                            <video class="aspect-video w-full" controls preload="metadata" poster="{{ $property->coverUrl() }}">
+                                <source src="{{ $property->videoFileUrl() }}">
+                            </video>
+                        @else
+                            <iframe class="aspect-video w-full" src="{{ $property->videoEmbedUrl() }}" title="{{ __('Property video') }}" loading="lazy" allowfullscreen></iframe>
+                        @endif
+                    </div>
+                    <label class="flex items-center gap-2.5 text-sm font-medium text-danger-600">
+                        <input type="checkbox" name="remove_video" value="1" class="h-4 w-4 rounded border-cream-300 text-danger-500 focus:ring-danger-400">
+                        {{ __('Remove current video') }}
+                    </label>
+                @endif
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="video" class="label">{{ __('Upload video') }}</label>
+                        <input id="video" name="video" type="file" accept="video/mp4,video/webm" class="input">
+                        @error('video') <p class="mt-1 text-xs text-danger-500">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="video_url" class="label">{{ __('Or YouTube / Vimeo link') }}</label>
+                        <input id="video_url" name="video_url" type="url" value="{{ old('video_url', $property->video_url) }}" class="input" placeholder="https://www.youtube.com/watch?v=…">
+                        @error('video_url') <p class="mt-1 text-xs text-danger-500">{{ $message }}</p> @enderror
+                    </div>
+                </div>
             </section>
 
             {{-- Basics --}}

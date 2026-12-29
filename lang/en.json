@@ -200,5 +200,18 @@
     "you@example.com": "you@example.com",
     "© :year Aqarflow. All rights reserved.": "© :year Aqarflow. All rights reserved.",
     "Welcome to Aqarflow, :name! Please verify your email address to activate your account.": "Welcome to Aqarflow, :name! Please verify your email address to activate your account.",
-    "Please verify your email address before contacting owners.": "Please verify your email address before contacting owners."
+    "Please verify your email address before contacting owners.": "Please verify your email address before contacting owners.",
+    "Video": "Video",
+    "Property video": "Property video",
+    "Play video": "Play video",
+    "Previous photo": "Previous photo",
+    "Next photo": "Next photo",
+    "Photo :number": "Photo :number",
+    "First photo becomes the cover. JPG, PNG or WebP · up to 5 MB each · max 20 per upload. All photos appear in the gallery.": "First photo becomes the cover. JPG, PNG or WebP · up to 5 MB each · max 20 per upload. All photos appear in the gallery.",
+    "Video (optional)": "Video (optional)",
+    "Upload an MP4 or WebM video (max 50 MB) or paste a YouTube / Vimeo link. It appears in the gallery.": "Upload an MP4 or WebM video (max 50 MB) or paste a YouTube / Vimeo link. It appears in the gallery.",
+    "Remove current video": "Remove current video",
+    "Upload video": "Upload video",
+    "Or YouTube / Vimeo link": "Or YouTube / Vimeo link",
+    "Only YouTube or Vimeo video links are accepted.": "Only YouTube or Vimeo video links are accepted."
 }

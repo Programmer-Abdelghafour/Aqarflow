@@ -680,5 +680,18 @@
   "© :year Aqarflow. All rights reserved.": "© :year عقارفلو. جميع الحقوق محفوظة.",
   "— The Aqarflow team": "— فريق Aqarflow",
   "Welcome to Aqarflow, :name! Please verify your email address to activate your account.": "مرحباً بك في Aqarflow، :name! يرجى تأكيد بريدك الإلكتروني لتفعيل حسابك.",
-  "Please verify your email address before contacting owners.": "يرجى تأكيد بريدك الإلكتروني قبل التواصل مع الملاك."
+  "Please verify your email address before contacting owners.": "يرجى تأكيد بريدك الإلكتروني قبل التواصل مع الملاك.",
+  "Video": "فيديو",
+  "Property video": "فيديو العقار",
+  "Play video": "تشغيل الفيديو",
+  "Previous photo": "الصورة السابقة",
+  "Next photo": "الصورة التالية",
+  "Photo :number": "صورة :number",
+  "First photo becomes the cover. JPG, PNG or WebP · up to 5 MB each · max 20 per upload. All photos appear in the gallery.": "الصورة الأولى تصبح صورة الغلاف. JPG أو PNG أو WebP · حتى 5 ميغابايت لكل صورة · 20 كحد أقصى. كل الصور تظهر في المعرض.",
+  "Video (optional)": "فيديو (اختياري)",
+  "Upload an MP4 or WebM video (max 50 MB) or paste a YouTube / Vimeo link. It appears in the gallery.": "ارفع فيديو MP4 أو WebM (حتى 50 ميغابايت) أو الصق رابط YouTube / Vimeo. سيظهر في المعرض.",
+  "Remove current video": "حذف الفيديو الحالي",
+  "Upload video": "رفع فيديو",
+  "Or YouTube / Vimeo link": "أو رابط YouTube / Vimeo",
+  "Only YouTube or Vimeo video links are accepted.": "تُقبل فقط روابط فيديو YouTube أو Vimeo."
 }

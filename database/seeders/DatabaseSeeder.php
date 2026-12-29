@@ -633,8 +633,8 @@ class DatabaseSeeder extends Seeder
     {
         return match ($type) {
             PropertyType::Apartment => $this->apartmentImages,
-            PropertyType::Villa => ['prop-villa-pool.jpg', 'hero-villa.jpg', 'prop-bedroom.jpg', 'prop-bathroom.jpg'],
-            PropertyType::House => ['prop-house-exterior.jpg', 'prop-apartment-living.jpg', 'prop-bedroom.jpg', 'prop-riad-courtyard.jpg'],
+            PropertyType::Villa => ['prop-villa-pool.jpg', 'hero-villa.jpg', 'prop-bedroom.jpg', 'prop-bathroom.jpg', 'prop-apartment-living.jpg', 'prop-riad-courtyard.jpg'],
+            PropertyType::House => ['prop-house-exterior.jpg', 'prop-apartment-living.jpg', 'prop-bedroom.jpg', 'prop-riad-courtyard.jpg', 'prop-bathroom.jpg'],
             PropertyType::Land => ['prop-land.jpg'],
             PropertyType::Commercial => ['prop-commercial.jpg'],
             PropertyType::Office => ['prop-office.jpg', 'prop-commercial.jpg'],

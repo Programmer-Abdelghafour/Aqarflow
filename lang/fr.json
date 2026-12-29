@@ -680,5 +680,18 @@
   "© :year Aqarflow. All rights reserved.": "© :year Aqarflow. Tous droits réservés.",
   "— The Aqarflow team": "— L'équipe Aqarflow",
   "Welcome to Aqarflow, :name! Please verify your email address to activate your account.": "Bienvenue sur Aqarflow, :name ! Veuillez vérifier votre adresse e-mail pour activer votre compte.",
-  "Please verify your email address before contacting owners.": "Veuillez vérifier votre adresse e-mail avant de contacter les propriétaires."
+  "Please verify your email address before contacting owners.": "Veuillez vérifier votre adresse e-mail avant de contacter les propriétaires.",
+  "Video": "Vidéo",
+  "Property video": "Vidéo du bien",
+  "Play video": "Lire la vidéo",
+  "Previous photo": "Photo précédente",
+  "Next photo": "Photo suivante",
+  "Photo :number": "Photo :number",
+  "First photo becomes the cover. JPG, PNG or WebP · up to 5 MB each · max 20 per upload. All photos appear in the gallery.": "La première photo devient la couverture. JPG, PNG ou WebP · 5 Mo max chacune · 20 max par envoi. Toutes les photos apparaissent dans la galerie.",
+  "Video (optional)": "Vidéo (optionnel)",
+  "Upload an MP4 or WebM video (max 50 MB) or paste a YouTube / Vimeo link. It appears in the gallery.": "Téléversez une vidéo MP4 ou WebM (50 Mo max) ou collez un lien YouTube / Vimeo. Elle apparaît dans la galerie.",
+  "Remove current video": "Supprimer la vidéo actuelle",
+  "Upload video": "Téléverser une vidéo",
+  "Or YouTube / Vimeo link": "Ou lien YouTube / Vimeo",
+  "Only YouTube or Vimeo video links are accepted.": "Seuls les liens vidéo YouTube ou Vimeo sont acceptés."
 }

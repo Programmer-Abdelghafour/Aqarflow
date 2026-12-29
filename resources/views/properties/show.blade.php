@@ -1,6 +1,8 @@
 @php
-    $images = $property->images;
-    $cover = $property->coverUrl();
+    $images = $property->galleryImages();
+    $cover = $images->first()?->url() ?? $property->coverUrl();
+    $hasVideo = $property->hasVideo();
+    $mediaCount = $images->count() + ($hasVideo ? 1 : 0);
     $favorited = auth()->check() && $property->isFavoritedBy(auth()->user());
     $isMine = auth()->check() && $property->isMine(auth()->user());
 @endphp
@@ -17,51 +19,103 @@
             <span class="max-w-[220px] truncate text-ink-600">{{ $property->title }}</span>
         </nav>
 
-        {{-- Gallery --}}
-        <div class="mt-5 grid gap-3 lg:grid-cols-[1.7fr_1fr]">
-            <div class="relative overflow-hidden rounded-[32px] bg-cream-200">
-                <img
-                    src="{{ $cover }}"
-                    alt="{{ $property->title }}"
-                    class="aspect-[16/11] w-full object-cover lg:aspect-auto lg:h-full"
-                    data-gallery-main
-                >
-                <div class="absolute start-5 top-5 flex flex-wrap gap-2">
-                    <x-badge :class="$property->listing_type->badgeClass()">{{ $property->listing_type->label() }}</x-badge>
-                    <x-badge class="badge-gold">{{ $property->property_type->label() }}</x-badge>
-                    @if ($property->status->value !== 'available')
-                        <x-badge :class="$property->status->badgeClass()">{{ $property->status->label() }}</x-badge>
+        {{-- Gallery: every photo + optional video, thumbnails + lightbox --}}
+        <div class="mt-5" data-gallery>
+            <div class="grid gap-3 lg:grid-cols-[1.7fr_1fr]">
+                <div class="relative overflow-hidden rounded-[32px] bg-cream-200">
+                    <img
+                        src="{{ $cover }}"
+                        alt="{{ $property->title }}"
+                        class="aspect-[16/11] w-full object-cover lg:aspect-auto lg:h-full lg:min-h-[420px]"
+                        data-gallery-main
+                    >
+                    @if ($hasVideo)
+                        <div class="absolute inset-0 hidden bg-ink-950" data-gallery-video-wrap>
+                            @if ($property->videoFileUrl())
+                                <video class="h-full w-full" controls preload="metadata" poster="{{ $cover }}" data-gallery-video-file>
+                                    <source src="{{ $property->videoFileUrl() }}">
+                                </video>
+                            @else
+                                <iframe class="h-full w-full" title="{{ __('Property video') }}" loading="lazy" allowfullscreen
+                                    allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                                    data-gallery-video-embed data-src="{{ $property->videoEmbedUrl() }}"></iframe>
+                            @endif
+                        </div>
+                    @endif
+                    <div class="absolute start-5 top-5 z-10 flex flex-wrap gap-2">
+                        <x-badge :class="$property->listing_type->badgeClass()">{{ $property->listing_type->label() }}</x-badge>
+                        <x-badge class="badge-gold">{{ $property->property_type->label() }}</x-badge>
+                        @if ($property->status->value !== 'available')
+                            <x-badge :class="$property->status->badgeClass()">{{ $property->status->label() }}</x-badge>
+                        @endif
+                    </div>
+
+                    @if ($mediaCount > 1)
+                        <button type="button" data-gallery-prev aria-label="{{ __('Previous photo') }}"
+                            class="absolute start-4 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-ink-950/60 text-white backdrop-blur transition hover:bg-ink-950/80">
+                            <x-icon name="arrow-left" class="h-4 w-4 rtl:rotate-180" />
+                        </button>
+                        <button type="button" data-gallery-next aria-label="{{ __('Next photo') }}"
+                            class="absolute end-4 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-ink-950/60 text-white backdrop-blur transition hover:bg-ink-950/80">
+                            <x-icon name="arrow-right" class="h-4 w-4 rtl:rotate-180" />
+                        </button>
+                        <span class="absolute bottom-5 end-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink-950/70 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
+                            <x-icon name="image" class="h-3.5 w-3.5" />
+                            <span data-gallery-counter>1 / {{ $mediaCount }}</span>
+                            · {{ __(':count photos', ['count' => $images->count()]) }}@if ($hasVideo) + {{ __('Video') }}@endif
+                        </span>
                     @endif
                 </div>
 
-                @if ($images->count() > 1)
-                    <span class="absolute bottom-5 end-5 inline-flex items-center gap-1.5 rounded-full bg-ink-950/70 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
-                        <x-icon name="image" class="h-3.5 w-3.5" /> {{ __(':count photos', ['count' => $images->count()]) }}
-                    </span>
-                @endif
-            </div>
+                <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
+                    @foreach ($images->skip(1)->take(2) as $image)
+                        <button type="button" data-gallery-thumb data-gallery-type="image" data-gallery-src="{{ $image->url() }}" data-gallery-index="{{ $loop->index + 1 }}"
+                            class="group relative overflow-hidden rounded-3xl bg-cream-200">
+                            <img src="{{ $image->url() }}" alt="{{ __(':title photo', ['title' => $property->title]) }}" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105 lg:aspect-auto lg:h-full">
+                        </button>
+                    @endforeach
 
-            <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
-                @foreach ($images->skip(1)->take(2) as $image)
-                    <button type="button" data-gallery-src="{{ $image->url() }}" class="group relative overflow-hidden rounded-3xl bg-cream-200">
-                        <img src="{{ $image->url() }}" alt="{{ __(':title photo', ['title' => $property->title]) }}" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105 lg:aspect-auto lg:h-full">
-                    </button>
-                @endforeach
-
-                @if ($images->count() < 3)
-                    <div class="relative hidden overflow-hidden rounded-3xl bg-ink-950 lg:block">
-                        <div class="absolute inset-0 map-surface opacity-20"></div>
-                        <div class="relative flex h-full flex-col justify-between p-6 text-white">
-                            <x-brand variant="light" />
-                            <div>
-                                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-300">{{ __('Reference') }}</p>
-                                <p class="mt-1 font-display text-2xl font-semibold">{{ $property->reference }}</p>
-                                <a href="{{ route('properties.show', $property) }}" class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white/60">{{ __('Listed :time', ['time' => $property->created_at->diffForHumans()]) }} <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
+                    @if ($images->count() < 3)
+                        <div class="relative hidden overflow-hidden rounded-3xl bg-ink-950 lg:block">
+                            <div class="absolute inset-0 map-surface opacity-20"></div>
+                            <div class="relative flex h-full flex-col justify-between p-6 text-white">
+                                <x-brand variant="light" />
+                                <div>
+                                    <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-300">{{ __('Reference') }}</p>
+                                    <p class="mt-1 font-display text-2xl font-semibold">{{ $property->reference }}</p>
+                                    <p class="mt-3 text-xs font-semibold text-white/60">{{ __('Listed :time', ['time' => $property->created_at->diffForHumans()]) }}</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                @endif
+                    @endif
+                </div>
             </div>
+
+            {{-- All media thumbnails --}}
+            @if ($mediaCount > 1)
+                <div class="mt-3 flex gap-3 overflow-x-auto pb-2" data-gallery-thumbs>
+                    @foreach ($images as $image)
+                        <button type="button" data-gallery-thumb data-gallery-type="image" data-gallery-src="{{ $image->url() }}" data-gallery-index="{{ $loop->index }}"
+                            aria-label="{{ __('Photo :number', ['number' => $loop->iteration]) }}"
+                            class="relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl bg-cream-200 {{ $loop->first ? 'ring-2 ring-gold-400' : '' }}">
+                            <img src="{{ $image->url() }}" alt="{{ __(':title photo', ['title' => $property->title]) }}" loading="lazy" class="h-full w-full object-cover">
+                        </button>
+                    @endforeach
+                    @if ($hasVideo)
+                        <button type="button" data-gallery-thumb data-gallery-type="video" data-gallery-index="{{ $images->count() }}"
+                            aria-label="{{ __('Play video') }}"
+                            class="relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl bg-ink-950">
+                            <img src="{{ $cover }}" alt="{{ __('Property video') }}" loading="lazy" class="h-full w-full object-cover opacity-70">
+                            <span class="absolute inset-0 grid place-items-center">
+                                <span class="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink-900">
+                                    <svg class="ms-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </span>
+                            <span class="absolute bottom-1.5 start-2 rounded-full bg-ink-950/70 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">{{ __('Video') }}</span>
+                        </button>
+                    @endif
+                </div>
+            @endif
         </div>
 
         <div class="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_390px]">

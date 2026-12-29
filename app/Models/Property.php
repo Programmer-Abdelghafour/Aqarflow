@@ -22,6 +22,7 @@ use Illuminate\Support\Str;
     'description', 'listing_type', 'property_type', 'status', 'price', 'currency',
     'surface_area', 'rooms', 'bedrooms', 'bathrooms', 'floor', 'year_built', 'address',
     'latitude', 'longitude', 'amenities', 'is_featured', 'views_count',
+    'video_path', 'video_url',
 ])]
 class Property extends Model
 {
@@ -190,6 +191,77 @@ class Property extends Model
             : ($this->primaryImage ?? $this->images()->first());
 
         return $image?->url() ?? asset('images/properties/hero-villa.jpg');
+    }
+
+    /**
+     * Gallery images without duplicates (same file uploaded/seeded twice),
+     * cover first, then by sort order.
+     *
+     * @return \Illuminate\Support\Collection<int, PropertyImage>
+     */
+    public function galleryImages(): \Illuminate\Support\Collection
+    {
+        $images = $this->relationLoaded('images') ? $this->images : $this->images()->get();
+
+        return $images
+            ->unique(fn (PropertyImage $image) => $image->url())
+            ->sortByDesc('is_primary')
+            ->values();
+    }
+
+    public function hasVideo(): bool
+    {
+        return filled($this->video_path) || filled($this->video_url);
+    }
+
+    public function videoFileUrl(): ?string
+    {
+        if (blank($this->video_path)) {
+            return null;
+        }
+
+        return str_starts_with($this->video_path, 'http')
+            ? $this->video_path
+            : asset($this->video_path);
+    }
+
+    /**
+     * Safe embed URL for a YouTube/Vimeo link, null for anything else.
+     */
+    public function videoEmbedUrl(): ?string
+    {
+        return static::embedUrlFor($this->video_url);
+    }
+
+    public static function embedUrlFor(?string $url): ?string
+    {
+        if (blank($url)) {
+            return null;
+        }
+
+        $parts = parse_url(trim($url));
+        $host = strtolower($parts['host'] ?? '');
+        $path = $parts['path'] ?? '';
+
+        if (in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com'], true)) {
+            parse_str($parts['query'] ?? '', $query);
+            $id = $query['v'] ?? (preg_match('#^/(?:shorts|embed|live)/([\w-]{6,})#', $path, $m) ? $m[1] : null);
+
+            return $id && preg_match('/^[\w-]{6,}$/', $id)
+                ? 'https://www.youtube-nocookie.com/embed/'.$id
+                : null;
+        }
+
+        if ($host === 'youtu.be' && preg_match('#^/([\w-]{6,})#', $path, $m)) {
+            return 'https://www.youtube-nocookie.com/embed/'.$m[1];
+        }
+
+        if (in_array($host, ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'], true)
+            && preg_match('#(\d{6,})#', $path, $m)) {
+            return 'https://player.vimeo.com/video/'.$m[1];
+        }
+
+        return null;
     }
 
     public function locationLabel(): string

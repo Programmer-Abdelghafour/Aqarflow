@@ -75,21 +75,61 @@ ready(() => {
         });
     });
 
-    const mainImage = document.querySelector('[data-gallery-main]');
+    // Property gallery: all photos + optional video, prev/next + keyboard.
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+        const mainImage = gallery.querySelector('[data-gallery-main]');
+        const videoWrap = gallery.querySelector('[data-gallery-video-wrap]');
+        const counter = gallery.querySelector('[data-gallery-counter]');
+        const strip = gallery.querySelector('[data-gallery-thumbs]');
+        const thumbs = strip ? Array.from(strip.querySelectorAll('[data-gallery-thumb]')) : [];
+        if (!mainImage || thumbs.length === 0) return;
 
-    if (mainImage) {
-        document.querySelectorAll('[data-gallery-src]').forEach((thumb) => {
-            thumb.addEventListener('click', () => {
-                mainImage.src = thumb.dataset.gallerySrc;
+        let current = 0;
 
-                document.querySelectorAll('[data-gallery-src]').forEach((item) => {
-                    item.classList.remove('ring-2', 'ring-gold-400');
-                });
+        const show = (index) => {
+            current = (index + thumbs.length) % thumbs.length;
+            const thumb = thumbs[current];
+            const isVideo = thumb.dataset.galleryType === 'video';
 
-                thumb.classList.add('ring-2', 'ring-gold-400');
+            if (isVideo && videoWrap) {
+                mainImage.classList.add('invisible');
+                videoWrap.classList.remove('hidden');
+                const embed = videoWrap.querySelector('[data-gallery-video-embed]');
+                if (embed && !embed.src) embed.src = embed.dataset.src;
+            } else {
+                if (videoWrap) {
+                    videoWrap.classList.add('hidden');
+                    videoWrap.querySelector('[data-gallery-video-file]')?.pause();
+                    const embed = videoWrap.querySelector('[data-gallery-video-embed]');
+                    if (embed) embed.removeAttribute('src');
+                }
+                mainImage.classList.remove('invisible');
+                if (thumb.dataset.gallerySrc) mainImage.src = thumb.dataset.gallerySrc;
+            }
+
+            thumbs.forEach((item, i) => {
+                item.classList.toggle('ring-2', i === current);
+                item.classList.toggle('ring-gold-400', i === current);
             });
+            if (counter) counter.textContent = `${current + 1} / ${thumbs.length}`;
+            thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        };
+
+        thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
+        // Side images above the strip jump to their photo too.
+        gallery.querySelectorAll(':scope > div [data-gallery-thumb]').forEach((thumb) => {
+            if (!strip?.contains(thumb)) {
+                thumb.addEventListener('click', () => show(Number(thumb.dataset.galleryIndex || 0)));
+            }
         });
-    }
+        gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(current - 1));
+        gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(current + 1));
+        document.addEventListener('keydown', (event) => {
+            if (event.target.matches('input, textarea, select')) return;
+            if (event.key === 'ArrowLeft') show(current - 1);
+            if (event.key === 'ArrowRight') show(current + 1);
+        });
+    });
 
     document.querySelectorAll('[data-preview-input]').forEach((input) => {
         const container = document.querySelector(input.dataset.previewInput);
