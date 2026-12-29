@@ -67,7 +67,7 @@ test('registering as an agency creates the agency record', function () {
         'role' => 'agency',
         'agency_name' => 'Bennani Immobilier',
         'agency_city_id' => $city->id,
-    ])->assertRedirect(route('dashboard.index'));
+    ])->assertRedirect(route('verification.notice'));
 
     $user = User::where('email', 'yassine@example.ma')->firstOrFail();
 

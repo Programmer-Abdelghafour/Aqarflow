@@ -33,6 +33,10 @@ class AuthenticatedSessionController extends Controller
 
         $user = $request->user();
 
+        if (! $user->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice');
+        }
+
         if ($user->isAdmin()) {
             return redirect()->intended(route('admin.dashboard'));
         }

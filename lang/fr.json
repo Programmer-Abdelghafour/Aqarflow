@@ -678,5 +678,7 @@
   "you@example.com": "vous@exemple.com",
   "your property": "votre bien",
   "© :year Aqarflow. All rights reserved.": "© :year Aqarflow. Tous droits réservés.",
-  "— The Aqarflow team": "— L'équipe Aqarflow"
+  "— The Aqarflow team": "— L'équipe Aqarflow",
+  "Welcome to Aqarflow, :name! Please verify your email address to activate your account.": "Bienvenue sur Aqarflow, :name ! Veuillez vérifier votre adresse e-mail pour activer votre compte.",
+  "Please verify your email address before contacting owners.": "Veuillez vérifier votre adresse e-mail avant de contacter les propriétaires."
 }

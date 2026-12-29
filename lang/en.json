@@ -198,5 +198,7 @@
     "made beautifully simple.": "made beautifully simple.",
     "per month": "per month",
     "you@example.com": "you@example.com",
-    "© :year Aqarflow. All rights reserved.": "© :year Aqarflow. All rights reserved."
+    "© :year Aqarflow. All rights reserved.": "© :year Aqarflow. All rights reserved.",
+    "Welcome to Aqarflow, :name! Please verify your email address to activate your account.": "Welcome to Aqarflow, :name! Please verify your email address to activate your account.",
+    "Please verify your email address before contacting owners.": "Please verify your email address before contacting owners."
 }

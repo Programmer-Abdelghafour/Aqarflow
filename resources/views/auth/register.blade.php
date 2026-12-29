@@ -18,8 +18,8 @@
                     UserRole::Agency->value => ['title' => __('Run an agency'), 'hint' => __('Team, listings & branding')],
                 ] as $value => $option)
                     <label class="role-option block cursor-pointer">
-                        <input type="radio" name="role" value="{{ $value }}" class="sr-only" data-role-input @checked($selectedRole === $value)>
-                        <span class="flex h-full flex-col rounded-2xl border-2 border-cream-300 bg-white p-3.5 transition duration-200 hover:border-ink-300">
+                        <input type="radio" name="role" value="{{ $value }}" class="peer sr-only" data-role-input @checked($selectedRole === $value)>
+                        <span class="flex h-full flex-col rounded-2xl border-2 border-cream-300 bg-white p-3.5 text-ink-900 transition duration-200 hover:border-ink-300 peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-gold-400/40 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100 dark:hover:border-ink-500 dark:peer-checked:border-gold-400 dark:peer-checked:bg-gold-400 dark:peer-checked:text-ink-950">
                             <span class="text-xs font-bold">{{ $option['title'] }}</span>
                             <span class="mt-1 text-[10px] leading-4 opacity-70">{{ $option['hint'] }}</span>
                         </span>

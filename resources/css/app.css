@@ -638,6 +638,23 @@
         background-color: #182531;
     }
 
+    /* Light badge/icon surfaces: text flips light in dark mode, so darken the surface too */
+    .dark .bg-gold-200,
+    .dark .bg-gold-200\/40,
+    .dark .bg-gold-200\/70,
+    .dark .bg-gold-200\/80 {
+        background-color: rgba(217, 185, 140, 0.18);
+    }
+
+    .dark .bg-success-100 {
+        background-color: rgba(63, 125, 91, 0.22);
+    }
+
+    .dark .bg-danger-100,
+    .dark .bg-danger-100\/60 {
+        background-color: rgba(180, 80, 74, 0.2);
+    }
+
     .dark .bg-cream-50\/70 {
         background-color: rgba(11, 19, 27, 0.7);
     }

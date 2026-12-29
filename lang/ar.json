@@ -678,5 +678,7 @@
   "you@example.com": "you@example.com",
   "your property": "عقارك",
   "© :year Aqarflow. All rights reserved.": "© :year عقارفلو. جميع الحقوق محفوظة.",
-  "— The Aqarflow team": "— فريق Aqarflow"
+  "— The Aqarflow team": "— فريق Aqarflow",
+  "Welcome to Aqarflow, :name! Please verify your email address to activate your account.": "مرحباً بك في Aqarflow، :name! يرجى تأكيد بريدك الإلكتروني لتفعيل حسابك.",
+  "Please verify your email address before contacting owners.": "يرجى تأكيد بريدك الإلكتروني قبل التواصل مع الملاك."
 }

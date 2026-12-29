@@ -112,6 +112,11 @@ class PropertyBrowseController extends Controller
             abort(404);
         }
 
+        if ($user && ! $user->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice')
+                ->with('status', __('Please verify your email address before contacting owners.'));
+        }
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:150'],

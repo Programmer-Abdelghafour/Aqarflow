@@ -32,7 +32,7 @@ test('registration sends a verification notification', function () {
         'password' => 'password123',
         'password_confirmation' => 'password123',
         'role' => 'user',
-    ])->assertRedirect(route('dashboard.index'));
+    ])->assertRedirect(route('verification.notice'));
 
     $user = User::where('email', 'salma@example.ma')->firstOrFail();
 
@@ -104,4 +104,56 @@ test('changing the profile email resets verification', function () {
     expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
 
     Notification::assertSentTo($user, VerifyEmail::class);
+});
+
+test('resending the verification email is throttled', function () {
+    Notification::fake();
+
+    $user = User::factory()->unverified()->create();
+
+    for ($i = 0; $i < 6; $i++) {
+        $this->actingAs($user)->post(route('verification.send'))->assertRedirect();
+    }
+
+    $this->actingAs($user)->post(route('verification.send'))->assertTooManyRequests();
+});
+
+test('unverified users are sent to the verification notice after login', function () {
+    $user = User::factory()->unverified()->create();
+
+    $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect(route('verification.notice'));
+});
+
+test('unverified users cannot send property inquiries', function () {
+    $user = User::factory()->unverified()->create();
+    $property = \App\Models\Property::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('properties.inquiries.store', $property), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'message' => 'Hello, I am interested in this property.',
+        ])
+        ->assertRedirect(route('verification.notice'));
+
+    expect(\App\Models\Inquiry::count())->toBe(0);
+});
+
+test('register page shows all three account types with a visible selected state', function () {
+    $this->get('/register?role=owner')
+        ->assertOk()
+        ->assertSee('Browse homes')
+        ->assertSee('List a property')
+        ->assertSee('Manage my own listings')
+        ->assertSee('Run an agency')
+        ->assertSee('peer-checked:bg-ink-900', false)
+        ->assertSee('dark:peer-checked:bg-gold-400', false);
+});
+
+test('home and pricing CTA cards have a dark-mode background', function () {
+    $this->get('/')->assertOk()->assertSee('dark:from-ink-800', false);
+    $this->get('/pricing')->assertOk()->assertSee('dark:from-ink-800', false);
 });

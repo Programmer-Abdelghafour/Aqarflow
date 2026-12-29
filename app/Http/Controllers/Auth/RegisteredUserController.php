@@ -67,7 +67,7 @@ class RegisteredUserController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->route('dashboard.index')
-            ->with('success', __('Welcome to Aqarflow, :name!', ['name' => $user->name]));
+            ->route('verification.notice')
+            ->with('success', __('Welcome to Aqarflow, :name! Please verify your email address to activate your account.', ['name' => $user->name]));
     }
 }

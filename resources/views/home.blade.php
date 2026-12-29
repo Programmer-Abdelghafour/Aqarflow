@@ -320,7 +320,7 @@
 
     {{-- Closing CTA --}}
     <section class="container-app mt-20">
-        <div class="flex flex-col items-center justify-between gap-6 rounded-[36px] border border-gold-300/60 bg-gradient-to-r from-gold-100 via-cream-100 to-gold-100 px-8 py-12 text-center sm:flex-row sm:text-start">
+        <div class="flex flex-col items-center justify-between gap-6 rounded-[36px] border border-gold-300/60 bg-gradient-to-r from-gold-100 via-cream-100 to-gold-100 dark:border-gold-400/30 dark:from-ink-800 dark:via-ink-900 dark:to-ink-800 px-8 py-12 text-center sm:flex-row sm:text-start">
             <div>
                 <h2 class="font-display text-3xl font-semibold tracking-tight text-ink-900">{{ __('Ready to list your first property?') }}</h2>
                 <p class="mt-2 text-sm text-ink-500">{{ __('Join owners and agencies already selling smarter with Aqarflow.') }}</p>

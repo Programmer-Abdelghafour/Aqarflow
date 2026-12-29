@@ -82,7 +82,7 @@
             @endforeach
         </div>
 
-        <div class="mt-14 rounded-[32px] border border-gold-300/60 bg-gradient-to-r from-gold-100 via-cream-100 to-gold-100 px-8 py-10 text-center">
+        <div class="mt-14 rounded-[32px] border border-gold-300/60 bg-gradient-to-r from-gold-100 via-cream-100 to-gold-100 dark:border-gold-400/30 dark:from-ink-800 dark:via-ink-900 dark:to-ink-800 px-8 py-10 text-center">
             <h2 class="font-display text-2xl font-semibold text-ink-900 sm:text-3xl">{{ __('Not sure which plan fits?') }}</h2>
             <p class="mx-auto mt-2 max-w-lg text-sm text-ink-500">{{ __('Start on the Free plan — you can upgrade the moment your portfolio needs more room.') }}</p>
             <a href="{{ $user ? route('dashboard.subscription.index') : route('register', ['role' => 'owner']) }}" class="btn-primary mt-5">{{ __('Create your seller account') }}</a>
